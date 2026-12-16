@@ -1,0 +1,184 @@
+{
+  "pack_name": "Grade 7 Ecosystems - Difficulty 1-5",
+  "passages": [
+    {
+      "external_ref": "ECOSYS_LAB_001",
+      "title": "Pond Ecosystem Study: Biodiversity and Food Chains",
+      "content": "A group of seventh-grade students conducted a field study of a local pond ecosystem over three months. They collected data on the organisms present and their interactions. In the pond, they identified the following organisms: algae (producers), small crustaceans called daphnia (primary consumers), small fish (secondary consumers), and herons (tertiary consumers). The students also noted that the pond contained decomposers like bacteria and fungi in the sediment. During their observations, they recorded the following population counts: algae coverage increased from 20% to 45% of the pond surface, daphnia population grew from 150 to 320 individuals, small fish population remained stable at approximately 45 individuals, and herons visited the pond 2-3 times per week. The students noticed that when algae coverage increased, the daphnia population also increased within two weeks. When daphnia numbers were high, the fish appeared healthier and more active. The water temperature ranged from 18°C to 24°C throughout the study period. The students concluded that the pond ecosystem demonstrated interconnected relationships where changes in one population affected others, and that energy flowed from producers through multiple levels of consumers.",
+      "grade_level": 7,
+      "lexile_band": null
+    }
+  ],
+  "questions": [
+    {
+      "external_ref": "q_a1684b230c648317",
+      "subject": "SCIENCE",
+      "grade_level": 7,
+      "topic": "Ecosystems - Food Chains and Producers",
+      "difficulty": 1,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": "ECOSYS_LAB_001",
+      "prompt_latex": "Based on the pond ecosystem study, which organism is a producer that provides energy for all other organisms in the food chain?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Daphnia"
+        },
+        {
+          "label": "B",
+          "text": "Algae"
+        },
+        {
+          "label": "C",
+          "text": "Small fish"
+        },
+        {
+          "label": "D",
+          "text": "Herons"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "Identify the role of each organism: producers make their own food using sunlight, consumers eat other organisms, and decomposers break down dead material.",
+        "Algae are plants that use photosynthesis to convert sunlight into chemical energy, making them producers.",
+        "Daphnia, fish, and herons all eat other organisms, so they are consumers, not producers. Therefore, algae is the correct answer."
+      ]
+    },
+    {
+      "external_ref": "q_ac09ec98e89460ee",
+      "subject": "SCIENCE",
+      "grade_level": 7,
+      "topic": "Ecosystems - Consumer Levels",
+      "difficulty": 2,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": "ECOSYS_LAB_001",
+      "prompt_latex": "In the pond food chain described in the study, daphnia are classified as which type of consumer?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Decomposer"
+        },
+        {
+          "label": "B",
+          "text": "Primary consumer"
+        },
+        {
+          "label": "C",
+          "text": "Secondary consumer"
+        },
+        {
+          "label": "D",
+          "text": "Tertiary consumer"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "Recall that primary consumers eat producers, secondary consumers eat primary consumers, and tertiary consumers eat secondary consumers.",
+        "From the passage, daphnia eat algae (the producer), making daphnia the first consumer level.",
+        "Since daphnia are the first consumers in the food chain, they are primary consumers."
+      ]
+    },
+    {
+      "external_ref": "q_54947c17aaadee98",
+      "subject": "SCIENCE",
+      "grade_level": 7,
+      "topic": "Ecosystems - Population Relationships",
+      "difficulty": 3,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": "ECOSYS_LAB_001",
+      "prompt_latex": "The students observed that when algae coverage increased from 20% to 45%, the daphnia population increased from 150 to 320 individuals within two weeks. What does this relationship demonstrate?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Algae and daphnia compete for the same resources"
+        },
+        {
+          "label": "B",
+          "text": "Increased food availability (algae) supports a larger daphnia population"
+        },
+        {
+          "label": "C",
+          "text": "Daphnia produce algae through photosynthesis"
+        },
+        {
+          "label": "D",
+          "text": "The pond ecosystem is becoming less stable"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "Analyze the data: algae (food source) increased, and daphnia (consumers of algae) also increased shortly after.",
+        "This pattern shows a direct positive relationship between food availability and consumer population growth.",
+        "When a primary consumer has more food available, its population can grow because there is sufficient energy and nutrition to support more individuals."
+      ]
+    },
+    {
+      "external_ref": "q_07fe2b52c545bb83",
+      "subject": "SCIENCE",
+      "grade_level": 7,
+      "topic": "Ecosystems - Energy Flow and Trophic Levels",
+      "difficulty": 4,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": "ECOSYS_LAB_001",
+      "prompt_latex": "Using the pond ecosystem data, arrange the following organisms in order from lowest to highest trophic level: bacteria, herons, daphnia, and algae.",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Algae, daphnia, herons, bacteria"
+        },
+        {
+          "label": "B",
+          "text": "Bacteria, algae, daphnia, herons"
+        },
+        {
+          "label": "C",
+          "text": "Algae, bacteria, daphnia, herons"
+        },
+        {
+          "label": "D",
+          "text": "Bacteria, daphnia, algae, herons"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "Identify each organism's role: algae are producers (trophic level 1), daphnia eat algae (trophic level 2), herons eat fish which eat daphnia (trophic level 4), and bacteria are decomposers (outside the main trophic levels but function at all levels).",
+        "Trophic levels are ranked by energy position: producers first, then primary consumers, secondary consumers, and tertiary consumers.",
+        "The correct order is: bacteria (decomposers), algae (producers/level 1), daphnia (primary consumers/level 2), herons (tertiary consumers/level 4)."
+      ]
+    },
+    {
+      "external_ref": "q_094798dc6a5bd826",
+      "subject": "SCIENCE",
+      "grade_level": 7,
+      "topic": "Ecosystems - Biodiversity and Ecosystem Stability",
+      "difficulty": 5,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": "ECOSYS_LAB_001",
+      "prompt_latex": "Based on the pond ecosystem study, which observation best supports the conclusion that the ecosystem demonstrates interconnected relationships and stability?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "The water temperature remained constant at 18°C throughout the study"
+        },
+        {
+          "label": "B",
+          "text": "When algae increased, daphnia increased; when daphnia were abundant, fish appeared healthier; and the fish population remained relatively stable despite changes in other populations"
+        },
+        {
+          "label": "C",
+          "text": "Herons visited the pond 2-3 times per week, which kept the fish population under control"
+        },
+        {
+          "label": "D",
+          "text": "The presence of bacteria and fungi in the pond sediment indicates decomposition is occurring"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "Ecosystem stability and interconnectedness are demonstrated by how changes in one population affect others in a balanced way, not by constant conditions.",
+        "Option B shows a cascade of relationships: producers support primary consumers, which support secondary consumers, and the secondary consumer population remains stable despite fluctuations in lower levels.",
+        "This demonstrates that the ecosystem has feedback mechanisms where energy flows through multiple trophic levels, maintaining overall stability even as individual populations fluctuate—a hallmark of a healthy, interconnected ecosystem."
+      ]
+    }
+  ]
+}

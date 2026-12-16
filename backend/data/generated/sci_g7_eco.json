@@ -1,0 +1,186 @@
+{
+  "pack_name": "Grade 7 Ecosystems and Energy Flow",
+  "passages": [
+    {
+      "external_ref": "ECOSYS_ENERGY_001",
+      "title": "Energy Flow in a Temperate Forest Ecosystem",
+      "content": "A temperate forest ecosystem is a complex network of living organisms and their physical environment. Energy enters this ecosystem primarily through photosynthesis, where green plants capture sunlight and convert it into chemical energy stored in glucose. These plants, called producers, form the foundation of the food chain. Primary consumers, such as deer, squirrels, and insects, eat the plants and obtain energy from them. Secondary consumers, like foxes and hawks, hunt the primary consumers. Decomposers, including bacteria and fungi, break down dead organisms and return nutrients to the soil. Scientists studying a forest ecosystem measured the energy available at each trophic level. At the producer level, plants captured approximately 10,000 kilocalories (kcal) of energy from sunlight per square meter per year. Primary consumers obtained about 1,000 kcal per square meter per year from eating plants. Secondary consumers received approximately 100 kcal per square meter per year from hunting primary consumers. This pattern demonstrates the 10% rule: only about 10% of energy is transferred from one trophic level to the next, while the remaining 90% is lost through respiration, movement, and heat. Understanding this energy flow is crucial for conservation efforts and predicting how ecosystems respond to environmental changes.",
+      "grade_level": 7,
+      "lexile_band": null
+    }
+  ],
+  "questions": [
+    {
+      "external_ref": "q_756ae794647bf368",
+      "subject": "SCIENCE",
+      "grade_level": 7,
+      "topic": "Ecosystems and Energy Flow",
+      "difficulty": 1,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": "ECOSYS_ENERGY_001",
+      "prompt_latex": "According to the passage, which organisms are responsible for capturing sunlight and converting it into chemical energy?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Producers (green plants)"
+        },
+        {
+          "label": "B",
+          "text": "Primary consumers (deer and squirrels)"
+        },
+        {
+          "label": "C",
+          "text": "Secondary consumers (foxes and hawks)"
+        },
+        {
+          "label": "D",
+          "text": "Decomposers (bacteria and fungi)"
+        }
+      ],
+      "correct_answer": "A",
+      "solution_steps": [
+        "The passage states that 'Energy enters this ecosystem primarily through photosynthesis, where green plants capture sunlight and convert it into chemical energy.'",
+        "Green plants are identified as 'producers' in the passage.",
+        "Therefore, producers (green plants) are the organisms that capture sunlight and convert it into chemical energy."
+      ]
+    },
+    {
+      "external_ref": "q_f3daf68e469efcdb",
+      "subject": "SCIENCE",
+      "grade_level": 7,
+      "topic": "Ecosystems and Energy Flow",
+      "difficulty": 2,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": "ECOSYS_ENERGY_001",
+      "prompt_latex": "Based on the energy measurements in the passage, how much energy (in kcal per square meter per year) is available to primary consumers?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "10,000 kcal"
+        },
+        {
+          "label": "B",
+          "text": "1,000 kcal"
+        },
+        {
+          "label": "C",
+          "text": "100 kcal"
+        },
+        {
+          "label": "D",
+          "text": "10 kcal"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "The passage provides specific energy measurements for each trophic level.",
+        "It states: 'Primary consumers obtained about 1,000 kcal per square meter per year from eating plants.'",
+        "Therefore, the energy available to primary consumers is 1,000 kcal per square meter per year."
+      ]
+    },
+    {
+      "external_ref": "q_34631ff57b1f2d48",
+      "subject": "SCIENCE",
+      "grade_level": 7,
+      "topic": "Ecosystems and Energy Flow",
+      "difficulty": 3,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": "ECOSYS_ENERGY_001",
+      "prompt_latex": "Which of the following best explains why only 10% of energy is transferred from one trophic level to the next?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Decomposers consume 90% of the energy before it reaches the next level"
+        },
+        {
+          "label": "B",
+          "text": "Plants absorb 90% of the sunlight that reaches the forest"
+        },
+        {
+          "label": "C",
+          "text": "Predators are not efficient hunters and miss 90% of their prey"
+        },
+        {
+          "label": "D",
+          "text": "Energy is lost through respiration, movement, and heat as organisms use energy for life processes"
+        }
+      ],
+      "correct_answer": "D",
+      "solution_steps": [
+        "The passage explains the 10% rule by stating: 'only about 10% of energy is transferred from one trophic level to the next, while the remaining 90% is lost through respiration, movement, and heat.'",
+        "This indicates that organisms use energy for their own life processes (respiration), physical activity (movement), and body heat production.",
+        "Therefore, the 90% loss is due to these metabolic and physical processes, not predation efficiency or decomposer consumption."
+      ]
+    },
+    {
+      "external_ref": "q_4db42ba120fc4125",
+      "subject": "SCIENCE",
+      "grade_level": 7,
+      "topic": "Ecosystems and Energy Flow",
+      "difficulty": 4,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": "ECOSYS_ENERGY_001",
+      "prompt_latex": "If secondary consumers receive 100 kcal per square meter per year, approximately how much energy would be available to tertiary consumers (if they existed in this ecosystem) at the next trophic level?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "10 kcal per square meter per year"
+        },
+        {
+          "label": "B",
+          "text": "50 kcal per square meter per year"
+        },
+        {
+          "label": "C",
+          "text": "90 kcal per square meter per year"
+        },
+        {
+          "label": "D",
+          "text": "1,000 kcal per square meter per year"
+        }
+      ],
+      "correct_answer": "A",
+      "solution_steps": [
+        "The passage establishes the 10% rule: approximately 10% of energy is transferred from one trophic level to the next.",
+        "Secondary consumers have 100 kcal per square meter per year available to them.",
+        "Applying the 10% rule: 100 kcal × 0.10 = 10 kcal per square meter per year would be available to tertiary consumers.",
+        "This demonstrates how energy decreases dramatically at each successive trophic level."
+      ]
+    },
+    {
+      "external_ref": "q_d2d0c3b652e90ac2",
+      "subject": "SCIENCE",
+      "grade_level": 7,
+      "topic": "Ecosystems and Energy Flow",
+      "difficulty": 5,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": "ECOSYS_ENERGY_001",
+      "prompt_latex": "Based on the energy flow data in the passage, which statement best explains why ecosystems typically support fewer secondary consumers than primary consumers?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Secondary consumers are larger animals that require less food than primary consumers"
+        },
+        {
+          "label": "B",
+          "text": "Primary consumers are more efficient at converting plant energy than secondary consumers are at converting prey energy"
+        },
+        {
+          "label": "C",
+          "text": "The 10% energy transfer rule means that secondary consumers have access to only 10% of the energy that primary consumers obtained from producers"
+        },
+        {
+          "label": "D",
+          "text": "Decomposers preferentially break down secondary consumers before primary consumers"
+        }
+      ],
+      "correct_answer": "C",
+      "solution_steps": [
+        "The passage shows that producers have 10,000 kcal, primary consumers have 1,000 kcal, and secondary consumers have 100 kcal.",
+        "Each level has approximately 10% of the energy of the previous level due to energy loss through respiration, movement, and heat.",
+        "With less available energy at the secondary consumer level, fewer individuals can be supported in the ecosystem.",
+        "This is a direct consequence of the 10% energy transfer rule, not the size of animals or decomposer preferences."
+      ]
+    }
+  ]
+}

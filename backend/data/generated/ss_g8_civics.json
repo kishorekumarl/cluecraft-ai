@@ -1,0 +1,184 @@
+{
+  "pack_name": "US Constitution and Checks and Balances - Grade 8",
+  "passages": [
+    {
+      "external_ref": "USCON_PRIMARY_1787",
+      "title": "The Separation of Powers: Excerpts from the Federalist Papers and the Constitution",
+      "content": "The framers of the United States Constitution were deeply concerned about concentrating too much power in the hands of any single person or branch of government. In Federalist Paper No. 51, James Madison wrote: \"If men were angels, no government would be necessary. If angels were to govern men, neither external nor internal controls on government would be necessary. In framing a government which is to be administered by men over men, the great difficulty lies in this: you must first enable the government to control the governed; and in the next place oblige it to control itself.\" To achieve this self-control, the Constitution divides the federal government into three branches: the Legislative Branch (Congress), the Executive Branch (the President), and the Judicial Branch (the Supreme Court). Each branch has distinct powers and responsibilities. The Legislative Branch makes laws, the Executive Branch enforces laws, and the Judicial Branch interprets laws. However, the Constitution also grants each branch specific powers to limit the others. For example, the President can veto legislation passed by Congress, but Congress can override a presidential veto with a two-thirds majority vote. The Senate must approve presidential appointments to the Supreme Court and Cabinet positions. The Supreme Court can declare laws unconstitutional. These overlapping powers create a system of checks and balances designed to prevent any one branch from becoming too powerful. This system has been tested throughout American history, from conflicts between Presidents and Congress over war powers to Supreme Court decisions that have struck down federal and state laws.",
+      "grade_level": 8,
+      "lexile_band": null
+    }
+  ],
+  "questions": [
+    {
+      "external_ref": "q_dad28c55280b597e",
+      "subject": "SOCIAL_STUDIES",
+      "grade_level": 8,
+      "topic": "US Constitution and Checks and Balances",
+      "difficulty": 1,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": "USCON_PRIMARY_1787",
+      "prompt_latex": "According to the passage, which of the following best describes the main purpose of the system of checks and balances in the U.S. Constitution?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "To give the President complete control over all branches of government"
+        },
+        {
+          "label": "B",
+          "text": "To prevent any one branch of government from becoming too powerful"
+        },
+        {
+          "label": "C",
+          "text": "To eliminate the need for a judicial system"
+        },
+        {
+          "label": "D",
+          "text": "To allow Congress to make all decisions without input from other branches"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "Read the passage carefully to identify the main purpose of checks and balances.",
+        "Notice that James Madison states the government must 'oblige it to control itself,' indicating the system is designed to limit power concentration.",
+        "The passage explicitly states that checks and balances create 'a system designed to prevent any one branch from becoming too powerful,' making B the correct answer."
+      ]
+    },
+    {
+      "external_ref": "q_b73998031efc3c92",
+      "subject": "SOCIAL_STUDIES",
+      "grade_level": 8,
+      "topic": "US Constitution and Checks and Balances",
+      "difficulty": 2,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": "USCON_PRIMARY_1787",
+      "prompt_latex": "Based on the passage, which of the following is an example of the Executive Branch checking the power of the Legislative Branch?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "The President can veto legislation passed by Congress"
+        },
+        {
+          "label": "B",
+          "text": "Congress can override a presidential veto with a two-thirds majority vote"
+        },
+        {
+          "label": "C",
+          "text": "The Supreme Court can declare laws unconstitutional"
+        },
+        {
+          "label": "D",
+          "text": "The Senate must approve presidential appointments to the Cabinet"
+        }
+      ],
+      "correct_answer": "A",
+      "solution_steps": [
+        "Identify which branch is the Executive Branch: the President.",
+        "Identify which branch is the Legislative Branch: Congress.",
+        "Look for an example where the President (Executive) limits the power of Congress (Legislative). The passage states 'The President can veto legislation passed by Congress,' which is an Executive check on the Legislative Branch."
+      ]
+    },
+    {
+      "external_ref": "q_96ab6de039e744fb",
+      "subject": "SOCIAL_STUDIES",
+      "grade_level": 8,
+      "topic": "US Constitution and Checks and Balances",
+      "difficulty": 3,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": "USCON_PRIMARY_1787",
+      "prompt_latex": "The passage mentions that the Senate must approve presidential appointments to the Supreme Court and Cabinet positions. This is an example of which branch checking the power of another branch?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "The Judicial Branch checking the Executive Branch"
+        },
+        {
+          "label": "B",
+          "text": "The Legislative Branch checking the Executive Branch"
+        },
+        {
+          "label": "C",
+          "text": "The Executive Branch checking the Legislative Branch"
+        },
+        {
+          "label": "D",
+          "text": "The Judicial Branch checking the Legislative Branch"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "Identify the branches involved: The Senate (part of the Legislative Branch) must approve appointments made by the President (Executive Branch).",
+        "Determine which branch is doing the checking: The Senate/Legislative Branch is approving or rejecting the President's choices.",
+        "This is the Legislative Branch checking the Executive Branch's power to appoint officials, making B the correct answer."
+      ]
+    },
+    {
+      "external_ref": "q_000aa6a452441ab3",
+      "subject": "SOCIAL_STUDIES",
+      "grade_level": 8,
+      "topic": "US Constitution and Checks and Balances",
+      "difficulty": 4,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": "USCON_PRIMARY_1787",
+      "prompt_latex": "In Federalist Paper No. 51, James Madison states that government must 'first enable the government to control the governed; and in the next place oblige it to control itself.' How does the system of checks and balances address the second part of Madison's statement?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "By giving all power to the President so that one person can control the government"
+        },
+        {
+          "label": "B",
+          "text": "By dividing power among three branches so that each branch can limit the others' power"
+        },
+        {
+          "label": "C",
+          "text": "By eliminating the need for laws and regulations"
+        },
+        {
+          "label": "D",
+          "text": "By allowing the Supreme Court to make all final decisions about government power"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "Understand Madison's statement: government must control itself, meaning it must have internal limits on its own power.",
+        "Recognize that 'control itself' means preventing abuse of power within the government structure itself.",
+        "The passage explains that the Constitution divides power among three branches with overlapping powers (checks and balances), allowing each branch to limit the others. This directly addresses Madison's concern that government must 'control itself,' making B the correct answer."
+      ]
+    },
+    {
+      "external_ref": "q_a20cc25c7519f5af",
+      "subject": "SOCIAL_STUDIES",
+      "grade_level": 8,
+      "topic": "US Constitution and Checks and Balances",
+      "difficulty": 5,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": "USCON_PRIMARY_1787",
+      "prompt_latex": "The passage states that Congress can override a presidential veto with a two-thirds majority vote. This provision is an example of which constitutional principle, and what does it reveal about the framers' intent regarding the balance of power between the Executive and Legislative branches?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Separation of powers; the framers intended the President to have absolute authority over Congress"
+        },
+        {
+          "label": "B",
+          "text": "Checks and balances; the framers intended to give Congress a way to override Executive power when there is strong legislative consensus"
+        },
+        {
+          "label": "C",
+          "text": "Federalism; the framers intended to give state governments power over the federal government"
+        },
+        {
+          "label": "D",
+          "text": "Popular sovereignty; the framers intended to allow citizens to directly veto presidential decisions"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "Identify the constitutional principle at work: The veto override is part of the system of checks and balances, where one branch limits another's power.",
+        "Analyze what the two-thirds requirement reveals: It shows the framers wanted Congress to be able to override the President, but only with significant agreement (two-thirds majority), not a simple majority.",
+        "Conclude the framers' intent: They wanted to balance Executive power with Legislative power, allowing Congress to check the President's veto only when there is strong consensus, demonstrating that neither branch should have absolute authority. This makes B the correct answer."
+      ]
+    }
+  ]
+}

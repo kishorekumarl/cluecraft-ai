@@ -1,0 +1,158 @@
+{
+  "pack_name": "AMC 8 Statistics Data Probability Grade 7",
+  "passages": [],
+  "questions": [
+    {
+      "external_ref": "q_d48e98d2d29bd2c9",
+      "subject": "AMC_MATH",
+      "grade_level": 7,
+      "topic": "Statistics, Data and Probability",
+      "difficulty": 1,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": null,
+      "prompt_latex": "A spinner is divided into 5 equal sections labeled 1, 2, 3, 4, and 5. What is the probability of spinning a number greater than 3?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "\\frac{1}{5}"
+        },
+        {
+          "label": "B",
+          "text": "\\frac{2}{5}"
+        },
+        {
+          "label": "C",
+          "text": "\\frac{3}{5}"
+        },
+        {
+          "label": "D",
+          "text": "\\frac{4}{5}"
+        },
+        {
+          "label": "E",
+          "text": "1"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "Identify the total number of equally likely outcomes: 5 sections (1, 2, 3, 4, 5).",
+        "Count the favorable outcomes (numbers greater than 3): 4 and 5, so 2 favorable outcomes.",
+        "Calculate probability as favorable outcomes divided by total outcomes: $\\frac{2}{5}$."
+      ]
+    },
+    {
+      "external_ref": "q_7d725404bcb39663",
+      "subject": "AMC_MATH",
+      "grade_level": 7,
+      "topic": "Statistics, Data and Probability",
+      "difficulty": 2,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": null,
+      "prompt_latex": "The mean of five numbers is 12. If four of the numbers are 8, 10, 14, and 16, what is the fifth number?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "10"
+        },
+        {
+          "label": "B",
+          "text": "12"
+        },
+        {
+          "label": "C",
+          "text": "14"
+        },
+        {
+          "label": "D",
+          "text": "16"
+        },
+        {
+          "label": "E",
+          "text": "18"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "Use the formula for mean: $\\text{mean} = \\frac{\\text{sum of all numbers}}{\\text{count of numbers}}$.",
+        "Set up the equation: $12 = \\frac{8 + 10 + 14 + 16 + x}{5}$, where $x$ is the fifth number.",
+        "Solve: $60 = 48 + x$, so $x = 12$."
+      ]
+    },
+    {
+      "external_ref": "q_7696ea88821f06bd",
+      "subject": "AMC_MATH",
+      "grade_level": 7,
+      "topic": "Statistics, Data and Probability",
+      "difficulty": 3,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": null,
+      "prompt_latex": "A bag contains 3 red marbles, 4 blue marbles, and 5 green marbles. If you draw one marble at random, what is the probability that it is not blue?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "\\frac{1}{3}"
+        },
+        {
+          "label": "B",
+          "text": "\\frac{1}{2}"
+        },
+        {
+          "label": "C",
+          "text": "\\frac{2}{3}"
+        },
+        {
+          "label": "D",
+          "text": "\\frac{3}{4}"
+        },
+        {
+          "label": "E",
+          "text": "\\frac{4}{5}"
+        }
+      ],
+      "correct_answer": "C",
+      "solution_steps": [
+        "Calculate the total number of marbles: $3 + 4 + 5 = 12$.",
+        "Count marbles that are not blue: red and green marbles = $3 + 5 = 8$.",
+        "Calculate probability: $P(\\text{not blue}) = \\frac{8}{12} = \\frac{2}{3}$."
+      ]
+    },
+    {
+      "external_ref": "q_485378ab957adf14",
+      "subject": "AMC_MATH",
+      "grade_level": 7,
+      "topic": "Statistics, Data and Probability",
+      "difficulty": 4,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": null,
+      "prompt_latex": "The data set is: 5, 7, 9, 11, 13, 15, 17. What is the median of this data set?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "9"
+        },
+        {
+          "label": "B",
+          "text": "11"
+        },
+        {
+          "label": "C",
+          "text": "13"
+        },
+        {
+          "label": "D",
+          "text": "15"
+        },
+        {
+          "label": "E",
+          "text": "17"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "Arrange the data in order (already done): 5, 7, 9, 11, 13, 15, 17.",
+        "Count the number of values: there are 7 values (odd number).",
+        "The median is the middle value, which is the 4th value: 11."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cluecraft
+      POSTGRES_PASSWORD: cluecraft_dev
+      POSTGRES_DB: cluecraft
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cluecraft -d cluecraft"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - cluecraft-net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://cluecraft:cluecraft_dev@db:5432/cluecraft
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-secret-change-in-prod}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      TUTOR_LLM_PROVIDER: ${TUTOR_LLM_PROVIDER:-}
+      TUTOR_MODEL: ${TUTOR_MODEL:-}
+    volumes:
+      - ./backend/data:/app/data
+    networks:
+      - cluecraft-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000/api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - cluecraft-net
+
+volumes:
+  postgres_data:
+
+networks:
+  cluecraft-net:
+    driver: bridge

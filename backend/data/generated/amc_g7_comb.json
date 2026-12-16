@@ -1,0 +1,196 @@
+{
+  "pack_name": "AMC 8 Combinatorics Grade 7",
+  "passages": [],
+  "questions": [
+    {
+      "external_ref": "q_4ea77f73493c1aa7",
+      "subject": "AMC_MATH",
+      "grade_level": 7,
+      "topic": "Combinatorics",
+      "difficulty": 1,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": null,
+      "prompt_latex": "How many ways can you arrange the letters in the word $\\text{CAT}$?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "3"
+        },
+        {
+          "label": "B",
+          "text": "6"
+        },
+        {
+          "label": "C",
+          "text": "9"
+        },
+        {
+          "label": "D",
+          "text": "12"
+        },
+        {
+          "label": "E",
+          "text": "18"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "The word CAT has 3 distinct letters: C, A, and T.",
+        "For the first position, we have 3 choices. For the second position, we have 2 remaining choices. For the third position, we have 1 remaining choice.",
+        "The total number of arrangements is $3 \\times 2 \\times 1 = 3! = 6$."
+      ]
+    },
+    {
+      "external_ref": "q_b4d2ef96793742b0",
+      "subject": "AMC_MATH",
+      "grade_level": 7,
+      "topic": "Combinatorics",
+      "difficulty": 2,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": null,
+      "prompt_latex": "In how many ways can you choose 2 toppings from a list of 5 available toppings for a pizza?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "5"
+        },
+        {
+          "label": "B",
+          "text": "10"
+        },
+        {
+          "label": "C",
+          "text": "15"
+        },
+        {
+          "label": "D",
+          "text": "20"
+        },
+        {
+          "label": "E",
+          "text": "25"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "We need to find the number of combinations of 5 toppings taken 2 at a time, denoted $\\binom{5}{2}$.",
+        "The formula for combinations is $\\binom{n}{k} = \\frac{n!}{k!(n-k)!}$.",
+        "Substituting: $\\binom{5}{2} = \\frac{5!}{2!(5-2)!} = \\frac{5 \\times 4}{2 \\times 1} = \\frac{20}{2} = 10$."
+      ]
+    },
+    {
+      "external_ref": "q_6395d1659640733b",
+      "subject": "AMC_MATH",
+      "grade_level": 7,
+      "topic": "Combinatorics",
+      "difficulty": 3,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": null,
+      "prompt_latex": "A student must choose 3 elective courses from 7 available courses. How many different selections are possible?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "21"
+        },
+        {
+          "label": "B",
+          "text": "35"
+        },
+        {
+          "label": "C",
+          "text": "105"
+        },
+        {
+          "label": "D",
+          "text": "210"
+        },
+        {
+          "label": "E",
+          "text": "343"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "We need to find the number of combinations of 7 courses taken 3 at a time: $\\binom{7}{3}$.",
+        "Using the combination formula: $\\binom{7}{3} = \\frac{7!}{3!(7-3)!} = \\frac{7!}{3! \\cdot 4!}$.",
+        "Simplifying: $\\binom{7}{3} = \\frac{7 \\times 6 \\times 5}{3 \\times 2 \\times 1} = \\frac{210}{6} = 35$."
+      ]
+    },
+    {
+      "external_ref": "q_cad8998ac97a58f9",
+      "subject": "AMC_MATH",
+      "grade_level": 7,
+      "topic": "Combinatorics",
+      "difficulty": 4,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": null,
+      "prompt_latex": "How many different 4-digit numbers can be formed using the digits $1, 2, 3, 4, 5$ if no digit is repeated?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "120"
+        },
+        {
+          "label": "B",
+          "text": "240"
+        },
+        {
+          "label": "C",
+          "text": "360"
+        },
+        {
+          "label": "D",
+          "text": "480"
+        },
+        {
+          "label": "E",
+          "text": "625"
+        }
+      ],
+      "correct_answer": "A",
+      "solution_steps": [
+        "We need to form 4-digit numbers from 5 distinct digits with no repetition. This is a permutation problem: $P(5, 4)$.",
+        "The formula for permutations is $P(n, k) = \\frac{n!}{(n-k)!}$.",
+        "Calculating: $P(5, 4) = \\frac{5!}{(5-4)!} = \\frac{5!}{1!} = 5 \\times 4 \\times 3 \\times 2 = 120$."
+      ]
+    },
+    {
+      "external_ref": "q_a2cb4c7296862327",
+      "subject": "AMC_MATH",
+      "grade_level": 7,
+      "topic": "Combinatorics",
+      "difficulty": 5,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": null,
+      "prompt_latex": "In how many ways can 4 identical red balls and 3 identical blue balls be arranged in a row?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "35"
+        },
+        {
+          "label": "B",
+          "text": "70"
+        },
+        {
+          "label": "C",
+          "text": "140"
+        },
+        {
+          "label": "D",
+          "text": "280"
+        },
+        {
+          "label": "E",
+          "text": "5040"
+        }
+      ],
+      "correct_answer": "A",
+      "solution_steps": [
+        "We have 7 total positions to fill: 4 with red balls and 3 with blue balls. Since balls of the same color are identical, we use the formula for permutations with repetition.",
+        "The number of arrangements is $\\frac{7!}{4! \\cdot 3!}$, which is the number of ways to choose 4 positions out of 7 for the red balls (or equivalently, 3 positions for the blue balls).",
+        "Calculating: $\\frac{7!}{4! \\cdot 3!} = \\frac{5040}{24 \\times 6} = \\frac{5040}{144} = 35$."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "pack_name": "AMC 8 Statistics, Data and Probability - Grade 7",
+  "passages": [],
+  "questions": [
+    {
+      "external_ref": "q_bf6d556b330321f8",
+      "subject": "AMC_MATH",
+      "grade_level": 7,
+      "topic": "Statistics, Data and Probability",
+      "difficulty": 1,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": null,
+      "prompt_latex": "A spinner is divided into 5 equal sections labeled $1, 2, 3, 4, 5$. If you spin the spinner once, what is the probability of landing on an even number?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "\\frac{1}{5}"
+        },
+        {
+          "label": "B",
+          "text": "\\frac{2}{5}"
+        },
+        {
+          "label": "C",
+          "text": "\\frac{3}{5}"
+        },
+        {
+          "label": "D",
+          "text": "\\frac{4}{5}"
+        },
+        {
+          "label": "E",
+          "text": "1"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "Identify the even numbers on the spinner: $2$ and $4$. There are $2$ even numbers.",
+        "Count the total number of sections: $5$.",
+        "The probability is $\\frac{\\text{number of even outcomes}}{\\text{total outcomes}} = \\frac{2}{5}$."
+      ]
+    },
+    {
+      "external_ref": "q_80784d3823417722",
+      "subject": "AMC_MATH",
+      "grade_level": 7,
+      "topic": "Statistics, Data and Probability",
+      "difficulty": 2,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": null,
+      "prompt_latex": "The heights (in cm) of six students are: $150, 155, 160, 165, 170, 175$. What is the median height?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "160"
+        },
+        {
+          "label": "B",
+          "text": "162.5"
+        },
+        {
+          "label": "C",
+          "text": "165"
+        },
+        {
+          "label": "D",
+          "text": "167.5"
+        },
+        {
+          "label": "E",
+          "text": "170"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "List the heights in order: $150, 155, 160, 165, 170, 175$. They are already sorted.",
+        "Since there are $6$ values (an even number), the median is the average of the middle two values: the $3$rd and $4$th values.",
+        "The $3$rd value is $160$ and the $4$th value is $165$. The median is $\\frac{160 + 165}{2} = \\frac{325}{2} = 162.5$."
+      ]
+    }
+  ]
+}

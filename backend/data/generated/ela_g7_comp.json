@@ -1,0 +1,184 @@
+{
+  "pack_name": "Grade 7 ELA Reading Comprehension and Inference",
+  "passages": [
+    {
+      "external_ref": "PASSAGE_001_MAYA_CIVILIZATION",
+      "title": "The Mystery of the Maya Collapse",
+      "content": "For centuries, the Maya civilization thrived in Mesoamerica, building magnificent cities, developing advanced mathematics, and creating a sophisticated writing system. At its peak around 800 CE, the Maya had established a complex society with powerful city-states, impressive pyramids, and thriving trade networks. However, by 900 CE, something dramatic happened. The great cities were abandoned, and the civilization entered a period of decline known as the Classic Maya Collapse. Scholars have debated the causes for generations. Some point to severe droughts that lasted for decades, making it impossible to grow enough food to feed the large population. Others suggest that constant warfare between city-states weakened the civilization from within. A third theory proposes that the Maya people simply moved to other regions, particularly to the Yucatan Peninsula, where their descendants continued to build new cities and maintain their culture. Recent archaeological evidence and climate data have convinced many experts that drought was likely the primary cause, though it probably worked together with other factors like overpopulation and conflict. The Maya civilization did not completely disappear; instead, it transformed. Today, millions of Maya descendants live throughout Central America, keeping their cultural traditions alive.",
+      "grade_level": 7,
+      "lexile_band": null
+    }
+  ],
+  "questions": [
+    {
+      "external_ref": "q_a12e2f88b904b547",
+      "subject": "ELA",
+      "grade_level": 7,
+      "topic": "Reading Comprehension and Inference",
+      "difficulty": 1,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": null,
+      "prompt_latex": "According to the passage, what was the Maya civilization known for at its peak around 800 CE?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Building magnificent cities, developing advanced mathematics, and creating a writing system"
+        },
+        {
+          "label": "B",
+          "text": "Moving to the Yucatan Peninsula and abandoning their original cities"
+        },
+        {
+          "label": "C",
+          "text": "Experiencing severe droughts that lasted for decades"
+        },
+        {
+          "label": "D",
+          "text": "Declining in population and losing their cultural traditions"
+        }
+      ],
+      "correct_answer": "A",
+      "solution_steps": [
+        "Read the first sentence of the passage carefully to identify what the Maya civilization was known for.",
+        "The passage states: 'For centuries, the Maya civilization thrived in Mesoamerica, building magnificent cities, developing advanced mathematics, and creating a sophisticated writing system.'",
+        "This directly matches answer choice A, which lists these three accomplishments."
+      ]
+    },
+    {
+      "external_ref": "q_b1b4987fa6aa680d",
+      "subject": "ELA",
+      "grade_level": 7,
+      "topic": "Reading Comprehension and Inference",
+      "difficulty": 2,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": null,
+      "prompt_latex": "What does the passage suggest about the relationship between drought and the Classic Maya Collapse?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Drought was the only cause of the collapse"
+        },
+        {
+          "label": "B",
+          "text": "Drought was likely a primary cause, but probably worked together with other factors"
+        },
+        {
+          "label": "C",
+          "text": "Drought had no effect on the Maya civilization"
+        },
+        {
+          "label": "D",
+          "text": "Drought occurred after the civilization had already collapsed"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "Locate the section discussing drought and its role in the collapse, found in the final paragraph.",
+        "The passage states: 'Recent archaeological evidence and climate data have convinced many experts that drought was likely the primary cause, though it probably worked together with other factors like overpopulation and conflict.'",
+        "This indicates that drought was important but not the only cause, making answer B the most accurate inference."
+      ]
+    },
+    {
+      "external_ref": "q_010fafe897067f59",
+      "subject": "ELA",
+      "grade_level": 7,
+      "topic": "Reading Comprehension and Inference",
+      "difficulty": 3,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": null,
+      "prompt_latex": "Based on the passage, why might scholars have proposed the theory that the Maya simply moved to other regions?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Because the passage states that the Maya civilization completely disappeared"
+        },
+        {
+          "label": "B",
+          "text": "Because descendants of the Maya continued to build new cities in the Yucatan Peninsula and maintain their culture"
+        },
+        {
+          "label": "C",
+          "text": "Because archaeological evidence proves that all Maya people died during the collapse"
+        },
+        {
+          "label": "D",
+          "text": "Because the passage indicates that trade networks were destroyed"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "Identify the theory about Maya migration mentioned in the passage: 'A third theory proposes that the Maya people simply moved to other regions, particularly to the Yucatan Peninsula, where their descendants continued to build new cities and maintain their culture.'",
+        "Consider what evidence would support this theory—the survival and continuation of Maya culture in new locations.",
+        "The passage provides this evidence by noting that descendants continued building cities and maintaining traditions, which supports answer B as the logical basis for this theory."
+      ]
+    },
+    {
+      "external_ref": "q_2fbca81bb48d827b",
+      "subject": "ELA",
+      "grade_level": 7,
+      "topic": "Reading Comprehension and Inference",
+      "difficulty": 4,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": null,
+      "prompt_latex": "What can be inferred about the nature of the Classic Maya Collapse based on the passage's discussion of multiple competing theories?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "The collapse was a simple event with one clear, obvious cause that all scholars agree upon"
+        },
+        {
+          "label": "B",
+          "text": "The collapse was a complex historical event likely caused by multiple interconnected factors rather than a single cause"
+        },
+        {
+          "label": "C",
+          "text": "The collapse happened suddenly over the course of a single year"
+        },
+        {
+          "label": "D",
+          "text": "The collapse was caused primarily by the Maya people's decision to abandon their cities intentionally"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "Analyze the structure of the passage, which presents three different theories (drought, warfare, and migration) and notes that scholars have 'debated the causes for generations.'",
+        "Observe that the passage concludes by suggesting these factors 'probably worked together,' indicating a complex, multifactorial event.",
+        "Infer that the existence of multiple competing theories and the emphasis on interconnected factors suggests the collapse was complex, not simple or single-cause, making answer B the most logical inference."
+      ]
+    },
+    {
+      "external_ref": "q_6d83f60313fa173f",
+      "subject": "ELA",
+      "grade_level": 7,
+      "topic": "Reading Comprehension and Inference",
+      "difficulty": 5,
+      "question_type": "MULTIPLE_CHOICE",
+      "passage_ref": null,
+      "prompt_latex": "How does the passage's final statement that 'The Maya civilization did not completely disappear' challenge or complicate the term 'Classic Maya Collapse' as a description of historical events?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "It suggests that the term is completely accurate and requires no reconsideration"
+        },
+        {
+          "label": "B",
+          "text": "It implies that the term 'collapse' may be misleading because it suggests total destruction, when in fact the civilization transformed and continued in new forms"
+        },
+        {
+          "label": "C",
+          "text": "It proves that no collapse occurred at all and that scholars were entirely wrong"
+        },
+        {
+          "label": "D",
+          "text": "It indicates that the Maya civilization was stronger after the collapse than it was before"
+        }
+      ],
+      "correct_answer": "B",
+      "solution_steps": [
+        "Consider the conventional meaning of 'collapse'—typically implying complete failure, destruction, or disappearance.",
+        "Examine the passage's conclusion: 'The Maya civilization did not completely disappear; instead, it transformed. Today, millions of Maya descendants live throughout Central America, keeping their cultural traditions alive.'",
+        "Recognize that this statement complicates the term 'collapse' by showing continuity and transformation rather than total destruction, suggesting the term may be somewhat misleading or incomplete as a historical descriptor, which aligns with answer B."
+      ]
+    }
+  ]
+}
