@@ -1,6 +1,46 @@
 # ClueCraft AI
 
-Adaptive middle school (Grades 6–8) assessment and Socratic AI tutoring portal for **AMC 8 Math** (`AMC_MATH`), **English Language Arts** (`ELA`), **Science** (`SCIENCE`), and **Social Studies** (`SOCIAL_STUDIES`).
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://python.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![LangGraph](https://img.shields.io/badge/built%20with-LangGraph-orange)](https://www.langgraph.com)
+[![React / Next.js](https://img.shields.io/badge/React-Next.js-blue.svg)](https://nextjs.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green.svg)](https://fastapi.tiangolo.com)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-blue.svg)](https://www.postgresql.org)
+[![SymPy](https://img.shields.io/badge/SymPy-Math%20Verification-purple.svg)](https://www.sympy.org)
+
+
+**Live Portal:** [cluecraft-ai.vercel.app](https://vercel.app) | **API Health:** [cluecraftai-production.up.railway.app/api/health](https://cluecraftai-production.up.railway.app/api/health)
+
+
+## What This Is
+
+ClueCraft AI is an open-source, adaptive middle school (Grades 6–8) learning and assessment portal built for AMC 8 Math, English Language Arts (ELA), Science, and Social Studies. 
+It pairs a deterministic test engine with a grade-calibrated LangGraph Socratic tutor that delivers progressive, 3-tier hints (Conceptual Nudge → Guided First Step → Parallel Worked Example) without revealing answers—backed by SymPy symbolic math verification so intermediate student calculations are checked accurately rather than relying on LLM mental math.
+
+## Problem Statement
+
+Middle school students (Grades 6–8) preparing for standardized assessments and competitions like the AMC 8 face two major challenges when practicing independently online:
+
+- Static, One-Size-Fits-All Question Banks: Traditional test portals serve fixed question sets that fail to adapt to a student's current mastery level—either overwhelming beginners with competition-level problems or boring advanced learners with repetitive basics.
+- Answer-Leaking AI Tools: General-purpose AI chatbots often solve math equations or summarize reading passages outright when asked for help, undermining genuine conceptual learning and critical thinking. Additionally, LLMs frequently make mental-math errors on multi-step algebra and combinatorics problems.
+- ClueCraft AI solves this by pairing an adaptive multi-subject assessment engine (AMC 8 Math, ELA, Science, and Social Studies) with a grade-calibrated LangGraph Socratic tutor backed by SymPy deterministic math verification—guiding students through progressive, 3-tier clues without ever giving away the final answer.
+
+## Why it is hard
+
+Building an AI-powered assessment and tutoring platform for middle schoolers presents four core technical challenges that generic LLM wrappers fail to solve:
+
+- Preventing Answer Leakage While Staying Helpful: Standard LLMs naturally default to solving problems completely. Designing a tutor that guides a student through multi-step reasoning—escalating from a subtle conceptual nudge to a worked parallel example without revealing the final answer—requires stateful prompt orchestration rather than a single static system prompt.
+- Eliminating LLM Mental-Math Hallucinations: Language models routinely make arithmetic and algebraic errors on competition-level AMC 8 problems (such as combinatorics, modular arithmetic, and geometry). Reliable math tutoring requires pairing the LLM with a deterministic symbolic math engine (SymPy) to verify both generated problems and intermediate student steps.
+- Calibrating Pedagogy Across Grades 6–8: A 6th grader learning pre-algebra ratios needs concrete, everyday analogies, whereas an 8th grader preparing for competition math needs formal algebraic notation. Dynamically adapting vocabulary, tone, and difficulty (1–5) in real time demands tight coordination between user session state and the AI agent.
+- Multi-Subject Context & Timed Exam Integrity: Supporting shared reading passages (for ELA, Science lab scenarios, and Social Studies primary sources), strict assessment lockouts during live AMC 8 Mock Exams, and seamless post-exam Socratic review requires cleanly separating deterministic test state from conversational AI state.
+
+## Features
+
+- Adaptive Multi-Subject Assessment (AMC_MATH, ELA, SCIENCE, SOCIAL_STUDIES): Dynamically adjusts question difficulty (1–5) based on accuracy and hint usage across competition math and passage-based subjects.
+- Grade-Calibrated Socratic AI Tutor (LangGraph + SymPy): Delivers progressive 3-tier clues (Conceptual Nudge → Guided First Step → Parallel Worked Example) tailored to Grades 6–8 without revealing answers, using SymPy to deterministically verify intermediate math steps.
+- Timed AMC 8 Mock Exam Mode: Simulates the official 25-question, 40-minute AMC 8 exam with live countdown sync, question flagging, auto-save, +1 / 0 scoring, and post-exam AI review.
+- Student Auth & Progress Dashboard: Supports JWT registration/login alongside instant Grade 6–8 demo profiles and multi-subject accuracy and peak difficulty tracking.
+- SymPy-Verified Question Pipeline: Includes CLI and API tools (generate_questions.py and import_questions.py) to generate, symbolically validate, and bulk-import JSON question packs.
 
 ## Quick Start with Docker Compose
 
@@ -40,29 +80,81 @@ Adaptive middle school (Grades 6–8) assessment and Socratic AI tutoring portal
 
 ### System Architecture Diagram
 
-```mermaid
 flowchart TD
-    Student["Student Browser (Next.js App Router)"]
-    TestEngine["Test Engine (/api/tests)"]
-    TutorAPI["Tutor API (/api/tutor)"]
-    Grader["Subject Registry Grader (AMCMathGrader / ELAGrader)"]
-    Puller["Adaptive Question Puller"]
-    Graph["LangGraph Socratic Tutor Workflow"]
-    SymPyTool["verify_student_math_step (SymPy Tool)"]
-    LLM["LLM Provider (OpenAI / Anthropic / Gemini)"]
-    DB[("PostgreSQL (Async SQLAlchemy 2.0)")]
+ subgraph Client ["Frontend (Vercel — React / Next.js 14+)"]
+        UI["Split-Screen Test Portal & Mock Exam UI"]
+        KaTeX["KaTeX Math & Passage Renderer"]
+        Drawer["Collapsible ClueCraft AI Drawer"]
+    end
 
-    Student -->|"Start / Submit / Summary"| TestEngine
-    Student -->|"Clue Chat / History"| TutorAPI
-    TestEngine --> Grader
-    TestEngine --> Puller
-    Grader -->|"Symbolic Equivalence (SymPy)"| DB
-    Puller -->|"Difficulty +1 / Flat / -1"| DB
-    TutorAPI -->|"PRACTICE mode only (403 if ASSESSMENT)"| Graph
-    Graph --> LLM
-    Graph <-->|"Tool Call"| SymPyTool
-    TutorAPI -->|"Persist TutorMessage"| DB
-```
+   subgraph Server ["Backend (Railway Docker — FastAPI + Python 3.11+)"]
+        Auth["Student Auth & Progress API (/api/auth, /api/users)"]
+        TestEngine["Test & Mock Exam Engine (/api/tests, /api/mock-exam)"]
+        Grader["Subject Registry Grader (Math, ELA, Science, Social Studies)"]
+        Puller["Adaptive Difficulty Question Puller"]
+        TutorAPI["Tutor API (/api/tutor)"]
+        Graph["LangGraph Socratic Tutor StateGraph"]
+        SymPy["SymPy Symbolic Equivalence & Step Verifier"]
+        Pipeline["Question Generator & Bulk Importer CLI/API"]
+    end
+
+   subgraph Data ["Database & External AI"]
+        DB[("Neon PostgreSQL 16 (Async SQLAlchemy 2.0)")]
+        LLM["LLM Provider Factory (OpenAI / Anthropic / Gemini)"]
+    end
+
+   UI --> Auth
+   UI --> TestEngine
+   Drawer --> TutorAPI
+
+   Auth --> DB
+   TestEngine --> Grader
+   TestEngine --> Puller
+   Grader --> SymPy
+   Grader --> DB
+   Puller --> DB
+
+   TutorAPI -->|"Practice / Post-Exam Only"| Graph
+   Graph --> LLM
+   Graph <-->|"Tool Call"| SymPy
+   TutorAPI --> DB
+
+   Pipeline -->|"SymPy Verification"| SymPy
+   Pipeline --> DB
+
+### How a turn flows
+
+sequenceDiagram
+    actor Student
+    participant UI as Next.js Portal (Vercel)
+    participant API as FastAPI Test Engine (Railway)
+    participant Tutor as LangGraph Socratic Agent
+    participant SymPy as SymPy Math Tool
+    participant DB as Neon PostgreSQL
+
+   Student->>UI: 1. Start session (Grade 6–8, Subject, Mode)
+    UI->>API: POST /api/tests/sessions
+    API->>DB: Create TestSession & pull calibrated question
+    API-->>UI: QuestionResponse (correct_answer stripped)
+
+   opt Student requests a clue (Practice Mode only)
+        Student->>UI: 2. Ask for hint or submit intermediate step
+        UI->>API: POST /api/tutor/chat
+        API->>Tutor: Load question, grade level & hint tier (1–3)
+        opt AMC Math step verification
+            Tutor->>SymPy: verify_student_math_step(expr)
+            SymPy-->>Tutor: VALID_STEP / INVALID_STEP
+        end
+        Tutor-->>API: Socratic clue (answer guardrail enforced)
+        API->>DB: Persist TutorMessage & increment hint count
+        API-->>UI: TutorChatResponse (Markdown + KaTeX)
+    end
+
+   Student->>UI: 3. Submit final answer
+    UI->>API: POST /api/tests/submit
+    API->>SymPy: Grade symbolic / exact equivalence
+    API->>DB: Save QuestionAttempt & scale difficulty (+1 / flat / -1)
+    API-->>UI: Feedback + next calibrated question (or Summary)
 
 ### End-to-End Request Workflow
 
