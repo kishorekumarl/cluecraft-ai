@@ -42,37 +42,6 @@ Building an AI-powered assessment and tutoring platform for middle schoolers pre
 - Student Auth & Progress Dashboard: Supports JWT registration/login alongside instant Grade 6–8 demo profiles and multi-subject accuracy and peak difficulty tracking.
 - SymPy-Verified Question Pipeline: Includes CLI and API tools (generate_questions.py and import_questions.py) to generate, symbolically validate, and bulk-import JSON question packs.
 
-## Quick Start with Docker Compose
-
-1. Copy the root environment template and add at least one LLM API key (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or `GOOGLE_API_KEY`):
-
-   ```bash
-   cp .env.example .env
-   ```
-
-2. Build and start PostgreSQL, FastAPI (auto-runs Alembic migrations and seeds initial questions), and Next.js:
-
-   ```bash
-   docker compose up --build -d
-   ```
-
-   - Frontend: [http://localhost:3000](http://localhost:3000)
-   - Backend API docs: [http://localhost:8000/docs](http://localhost:8000/docs)
-
-3. Import additional question packs inside the running backend container:
-
-   ```bash
-   docker compose exec backend python3 scripts/import_questions.py --file data/generated/amc_g7_comb.json
-   ```
-
-4. Tear down cleanly:
-
-   ```bash
-   docker compose down
-   # Or also remove the PostgreSQL volume to reset the database:
-   docker compose down -v
-   ```
-
 ## Architecture
 
 - **Backend (`backend/`)**: FastAPI, async SQLAlchemy 2.0, PostgreSQL, Alembic, SymPy deterministic math equivalence & step verification, and a LangGraph Grade-Aware Socratic Tutor.
@@ -80,28 +49,29 @@ Building an AI-powered assessment and tutoring platform for middle schoolers pre
 
 ### System Architecture Diagram
 
+```mermaid
 flowchart TD
- subgraph Client ["Frontend (Vercel — React / Next.js 14+)"]
-        UI["Split-Screen Test Portal & Mock Exam UI"]
-        KaTeX["KaTeX Math & Passage Renderer"]
-        Drawer["Collapsible ClueCraft AI Drawer"]
-    end
+   subgraph Client ["Frontend (Vercel — React / Next.js 14+)"]
+   UI["Split-Screen Test Portal & Mock Exam UI"]
+   KaTeX["KaTeX Math & Passage Renderer"]
+   Drawer["Collapsible ClueCraft AI Drawer"]
+end
 
    subgraph Server ["Backend (Railway Docker — FastAPI + Python 3.11+)"]
-        Auth["Student Auth & Progress API (/api/auth, /api/users)"]
-        TestEngine["Test & Mock Exam Engine (/api/tests, /api/mock-exam)"]
-        Grader["Subject Registry Grader (Math, ELA, Science, Social Studies)"]
-        Puller["Adaptive Difficulty Question Puller"]
-        TutorAPI["Tutor API (/api/tutor)"]
-        Graph["LangGraph Socratic Tutor StateGraph"]
-        SymPy["SymPy Symbolic Equivalence & Step Verifier"]
-        Pipeline["Question Generator & Bulk Importer CLI/API"]
-    end
+      Auth["Student Auth & Progress API (/api/auth, /api/users)"]
+      TestEngine["Test & Mock Exam Engine (/api/tests, /api/mock-exam)"]
+      Grader["Subject Registry Grader (Math, ELA, Science, Social Studies)"]
+      Puller["Adaptive Difficulty Question Puller"]
+      TutorAPI["Tutor API (/api/tutor)"]
+      Graph["LangGraph Socratic Tutor StateGraph"]
+      SymPy["SymPy Symbolic Equivalence & Step Verifier"]
+      Pipeline["Question Generator & Bulk Importer CLI/API"]
+   end
 
    subgraph Data ["Database & External AI"]
-        DB[("Neon PostgreSQL 16 (Async SQLAlchemy 2.0)")]
-        LLM["LLM Provider Factory (OpenAI / Anthropic / Gemini)"]
-    end
+      DB[("Neon PostgreSQL 16 (Async SQLAlchemy 2.0)")]
+      LLM["LLM Provider Factory (OpenAI / Anthropic / Gemini)"]
+   end
 
    UI --> Auth
    UI --> TestEngine
@@ -121,9 +91,11 @@ flowchart TD
 
    Pipeline -->|"SymPy Verification"| SymPy
    Pipeline --> DB
+```
 
 ### How a turn flows
 
+```mermaid
 sequenceDiagram
     actor Student
     participant UI as Next.js Portal (Vercel)
@@ -155,6 +127,7 @@ sequenceDiagram
     API->>SymPy: Grade symbolic / exact equivalence
     API->>DB: Save QuestionAttempt & scale difficulty (+1 / flat / -1)
     API-->>UI: Feedback + next calibrated question (or Summary)
+```
 
 ### End-to-End Request Workflow
 
@@ -170,6 +143,51 @@ sequenceDiagram
    - `get_grader(subject)` grades multiple-choice or symbolic/numeric math expressions (`0.75` == `3/4`, `3*sqrt(2)` == `sqrt(18)`).
    - `pull_next_question()` adjusts difficulty (`+1` if unassisted correct, flat if hints were used, `-1` if incorrect), excludes already-answered questions, and prioritizes finishing the current ELA passage.
    - After 10 questions, the session is marked `COMPLETED` and the student is routed to `/session/[sessionId]/summary` (`GET /api/tests/sessions/{session_id}/summary`).
+
+## Tech Stack
+
+| Layer | Technologies | Purpose |
+| :--- | :--- | :--- |
+| **Frontend UI** | **Next.js 14+ (App Router)**, **React**, **TypeScript**, **Tailwind CSS** | Responsive split-screen test workspace, timed AMC 8 mock exam runner, and student progress dashboard |
+| **Math & Text Rendering** | **KaTeX** (`react-katex`), **Lucide React** | Inline and block LaTeX formula rendering alongside multi-paragraph passage readers |
+| **Backend API** | **Python 3.11+**, **FastAPI**, **Pydantic v2**, **Uvicorn** | Async REST endpoints, strict schema validation, and Subject Registry grading engine |
+| **AI & Agent Orchestration** | **LangGraph**, **LangChain** (`OpenAI`, `Anthropic`, `Google Gemini`) | Stateful Socratic tutor workflow, Grade 6–8 pedagogical calibration, and 3-tier clue escalation |
+| **Symbolic Math Engine** | **SymPy** | Deterministic algebraic/numeric equivalence grading and intermediate student step verification |
+| **Database & ORM** | **PostgreSQL 16**, **Async SQLAlchemy 2.0**, **Alembic**, **asyncpg** | Relational storage for users, reading passages, tagged questions, test sessions, and chat history |
+| **Security & Auth** | **PyJWT**, **bcrypt**, **slowapi** | Student registration/login tokens, password hashing, and per-IP rate limiting on LLM endpoints |
+| **Testing & DevOps** | **pytest**, **httpx**, **Docker**, **Docker Compose** | Automated async API/agent test suite and multi-container local development |
+| **Cloud Hosting** | **Vercel**, **Railway**, **Neon** | Hybrid cloud deployment (Vercel edge frontend, Railway Docker backend, Neon serverless Postgres) |
+
+## Quick Start with Docker Compose
+
+1. Copy the root environment template and add at least one LLM API key (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or `GOOGLE_API_KEY`):
+
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Build and start PostgreSQL, FastAPI (auto-runs Alembic migrations and seeds initial questions), and Next.js:
+
+   ```bash
+   docker compose up --build -d
+   ```
+
+   - Frontend: [http://localhost:3000](http://localhost:3000)
+   - Backend API docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+
+3. Import additional question packs inside the running backend container:
+
+   ```bash
+   docker compose exec backend python3 scripts/import_questions.py --file data/generated/amc_g7_comb.json
+   ```
+
+4. Tear down cleanly:
+
+   ```bash
+   docker compose down
+   # Or also remove the PostgreSQL volume to reset the database:
+   docker compose down -v
+   ```
 
 ## Prerequisites
 
@@ -222,3 +240,59 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Project Structure
+
+```text
+cluecraft-ai/
+├── backend/
+│   ├── alembic/                    # Async Alembic database migrations
+│   ├── app/
+│   │   ├── agent/                  # LangGraph Socratic tutor StateGraph, SymPy step tool & LLM factory
+│   │   ├── api/routes/             # FastAPI routers (auth, tests, mock_exam, tutor, admin_questions)
+│   │   ├── core/                   # Security, JWT auth helpers & slowapi rate limiting
+│   │   ├── db/                     # Async SQLAlchemy 2.0 models & SSL-ready Neon session config
+│   │   ├── schemas/                # Strict Pydantic v2 request/response & import contracts
+│   │   ├── services/               # Subject Registry graders, adaptive puller, mock exam & AI generator
+│   │   └── main.py                 # FastAPI entrypoint, CORS middleware & /api/health check
+│   ├── data/generated/             # SymPy-verified JSON question packs (Grades 6–8, 4 subjects)
+│   ├── scripts/                    # CLI tools: seed_questions.py, generate_questions.py, import_questions.py
+│   ├── tests/                      # Pytest suite (DB, grading, adaptive puller, LangGraph tutor, mock exam)
+│   ├── Dockerfile                  # Production FastAPI container image
+│   ├── entrypoint.sh               # Startup DB wait loop, Alembic migration & optional seeding
+│   ├── pyproject.toml              # Python dependencies & project metadata
+│   └── railway.toml                # Railway deployment & healthcheck configuration
+├── frontend/
+│   ├── src/
+│   │   ├── app/                    # Next.js App Router pages (Home, Test Session, Summary, Mock Exam)
+│   │   ├── components/             # MathMarkdown (KaTeX), AuthPanel & ClueCraft AI Drawer
+│   │   ├── context/                # AuthContext for JWT & quick demo profile persistence
+│   │   └── lib/                    # Typed FastAPI client & API helpers
+│   ├── Dockerfile                  # Multi-stage Next.js standalone production image
+│   ├── next.config.ts              # Next.js configuration
+│   ├── package.json                # React, Next.js, Tailwind CSS & KaTeX dependencies
+│   └── vercel.json                 # Vercel security headers & deployment settings
+├── docs/
+│   └── DEPLOYMENT_VERCEL_HYBRID.md # Production deployment guide (Vercel + Railway + Neon)
+├── docker-compose.yml              # Local 3-service stack (PostgreSQL 16, FastAPI, Next.js)
+├── seed_all_subjects.sh            # Automated multi-grade, 4-subject question generation & import script
+├── LICENSE                         # MIT License
+└── README.md
+```
+
+## Design Notes & Limitations
+
+* **Answer-Guardrail Trade-Offs:** While the LangGraph Socratic tutor injects `correct_answer` as a strict negative constraint and caps hints at 3 progressive levels, probabilistic LLMs can occasionally be steered by adversarial user prompts. To maintain exam integrity, AI tutoring is completely locked out at the API level (`HTTP 403`) during `ASSESSMENT` mode and active `AMC8_MOCK` sessions.
+* **SymPy Symbolic Scope:** `AMCMathGrader` and `verify_student_math_step` handle algebraic expressions, fractions, radicals, and numeric equations deterministically. However, open-ended word explanations, geometric proofs, or non-standard symbolic notation may fall back to normalized string matching or require multiple-choice formatting.
+* **Passage-First Selection Bias:** For passage-based subjects (`ELA`, `SCIENCE`, `SOCIAL_STUDIES`), the adaptive puller prioritizes completing all remaining questions tied to the active reading passage before selecting a new passage, so difficulty shifts within a passage are bounded by the questions authored for that text.
+* **Stateless Rate Limiting:** API rate limits (`slowapi` on `/api/tutor/chat` and `/api/auth/register`) currently use in-memory per-instance counters, which works cleanly for single-container deployments on Railway; multi-replica horizontal scaling should back `slowapi` with Redis.
+* **Demo Mode vs. Production Auth:** Quick Demo Login profiles (`Maya Chen`, `Liam Patel`, `Sofia Alvarez`) remain enabled alongside standard JWT email/password registration to allow frictionless evaluation of Grade 6–8 calibration without creating an account.
+
+---
+
+## License & Credits
+
+- **License:** Released under the [MIT License](LICENSE).
+- **Core Technologies:** Built with [FastAPI](https://tiangolo.com), [LangGraph](https://github.io), [SymPy](https://sympy.org), [SQLAlchemy](https://sqlalchemy.org), [PostgreSQL](https://postgresql.org), [Next.js](https://nextjs.org), and [KaTeX](https://katex.org).
+- **Deployment Stack:** Powered by [Vercel](https://vercel.com), [Railway](https://railway.app), and [Neon](https://neon.tech).
+- **Educational Scope:** Inspired by the Mathematical Association of America (MAA) [AMC 8](https://maa.org) middle school competition format. All included question packs are original, AI-generated, and SymPy-verified items created specifically for educational practice.
