@@ -44,10 +44,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Set up Python 3.11
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: "pip"
@@ -79,9 +79,6 @@ jobs:
       - name: Run Pytest suite
         working-directory: backend
         run: python -m pytest -v
-    [tool.pytest.ini_options]
-    asyncio_mode = "auto"
-    asyncio_default_fixture_loop_scope = "function"
 
   frontend-ci:
     name: Frontend (Next.js Typecheck & Build)
@@ -93,10 +90,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Set up Node.js 22
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: "npm"
@@ -110,5 +107,7 @@ jobs:
         working-directory: frontend
         run: npx tsc --noEmit
 
-        
+      - name: Run Next.js production build
+        working-directory: frontend
+        run: npm run build
 
