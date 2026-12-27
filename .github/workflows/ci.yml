@@ -78,7 +78,7 @@ jobs:
 
       - name: Run Pytest suite
         working-directory: backend
-        run: python -m pytest -v
+        run: python -m pytest -v -o asyncio_mode=auto
 
   frontend-ci:
     name: Frontend (Next.js Typecheck & Build)
