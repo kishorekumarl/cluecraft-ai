@@ -363,3 +363,71 @@ export function submitMockExam(
     }
   );
 }
+
+
+export type SubjectStatusLabel =
+  | "Strong"
+  | "Developing"
+  | "Needs Focus"
+  | "Not Started";
+
+export type TopicMasteryTier = "Mastered" | "Practicing" | "Priority Focus";
+
+export interface SubjectBreakdownItem {
+  subject: Subject;
+  attempted_count: number;
+  correct_count: number;
+  accuracy_pct: number;
+  peak_difficulty: number;
+  avg_hints_used: number;
+  status_label: SubjectStatusLabel;
+}
+
+export interface TopicDiagnosticItem {
+  subject: Subject;
+  topic: string;
+  attempted: number;
+  correct: number;
+  accuracy_pct: number;
+  unassisted_correct: number;
+  avg_time_seconds: number;
+  mastery_tier: TopicMasteryTier;
+}
+
+export interface HintDistributionItem {
+  hints_used: number;
+  label: string;
+  count: number;
+  correct_count: number;
+  accuracy_pct: number;
+}
+
+export interface StudentInsightsResponse {
+  user_id: string;
+  full_name: string;
+  grade_level: number;
+  total_questions_answered: number;
+  overall_accuracy_pct: number;
+  unassisted_solve_rate_pct: number;
+  avg_time_per_question_seconds: number;
+  mock_exam_best_score: number | null;
+  subject_breakdown: SubjectBreakdownItem[];
+  topic_diagnostics: TopicDiagnosticItem[];
+  hint_distribution: HintDistributionItem[];
+  recommendations: string[];
+}
+
+export function getStudentInsights(
+  userId: string
+): Promise<StudentInsightsResponse> {
+  return apiRequest<StudentInsightsResponse>(
+    `/api/users/${encodeURIComponent(userId)}/insights`
+  );
+}
+
+export function getInsightsCsvExportUrl(userId: string): string {
+  const base =
+    process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ||
+    "http://localhost:8000";
+  return `${base}/api/users/${encodeURIComponent(userId)}/insights/export.csv`;
+}

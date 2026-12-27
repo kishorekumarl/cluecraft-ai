@@ -18,6 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.routes.admin_questions import router as admin_questions_router
 from app.api.routes.auth import router as auth_router
+from app.api.routes.insights import router as insights_router
 from app.api.routes.mock_exam import router as mock_exam_router
 from app.api.routes.tests import router as tests_router
 from app.api.routes.tutor import router as tutor_router
@@ -50,6 +51,7 @@ app.add_middleware(
 
 app.include_router(admin_questions_router)
 app.include_router(auth_router)
+app.include_router(insights_router)
 app.include_router(mock_exam_router)
 app.include_router(tests_router)
 app.include_router(tutor_router)

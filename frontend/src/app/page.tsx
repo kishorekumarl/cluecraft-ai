@@ -165,10 +165,19 @@ export default function HomePage() {
             </p>
           </div>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800">
-          <Compass className="h-3.5 w-3.5" />
-          Socratic Clue Engine
-        </span>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            href="/insights"
+            className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
+          >
+            <BarChart3 className="h-3.5 w-3.5" />
+            Parent &amp; Teacher Report
+          </Link>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800">
+            <Compass className="h-3.5 w-3.5" />
+            Socratic Clue Engine
+          </span>
+        </div>
       </div>
 
       {/* Student Auth & Quick Demo Login */}
@@ -320,17 +329,26 @@ export default function HomePage() {
       {/* Student Progress Dashboard Card */}
       {dashboard && (
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <BarChart3 className="h-4 w-4 text-indigo-600" />
               <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-700">
                 Progress Dashboard — {dashboard.user.full_name}
               </h2>
             </div>
-            <span className="text-xs text-slate-500">
-              {dashboard.total_sessions_completed} completed ·{" "}
-              {Math.round(dashboard.overall_accuracy * 100)}% overall accuracy
-            </span>
+            <div className="flex items-center gap-3">
+              <span className="text-xs text-slate-500">
+                {dashboard.total_sessions_completed} completed ·{" "}
+                {Math.round(dashboard.overall_accuracy * 100)}% overall accuracy
+              </span>
+              <Link
+                href="/insights"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
+              >
+                <BarChart3 className="h-3.5 w-3.5" />
+                Parent &amp; Teacher Report
+              </Link>
+            </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-4">
