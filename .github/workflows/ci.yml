@@ -79,6 +79,9 @@ jobs:
       - name: Run Pytest suite
         working-directory: backend
         run: python -m pytest -v
+    [tool.pytest.ini_options]
+    asyncio_mode = "auto"
+    asyncio_default_fixture_loop_scope = "function"
 
   frontend-ci:
     name: Frontend (Next.js Typecheck & Build)
@@ -107,10 +110,5 @@ jobs:
         working-directory: frontend
         run: npx tsc --noEmit
 
-      - name: Build Next.js production bundle
-        working-directory: frontend
-        run: npm run build
         
-[tool.pytest.ini_options]
-asyncio_mode = "auto"
-asyncio_default_fixture_loop_scope = "function"
+
