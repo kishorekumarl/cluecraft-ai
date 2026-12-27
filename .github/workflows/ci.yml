@@ -110,3 +110,7 @@ jobs:
       - name: Build Next.js production bundle
         working-directory: frontend
         run: npm run build
+        
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
