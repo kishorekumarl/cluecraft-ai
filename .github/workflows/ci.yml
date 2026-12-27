@@ -57,8 +57,7 @@ jobs:
         working-directory: backend
         run: |
           python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          pip install --no-build-isolation -e . "sqlalchemy[asyncio]" greenlet asyncpg pytest pytest-asyncio httpx
+          pip install --no-build-isolation -e ".[dev]"
 
 
       - name: Run Alembic migrations & seed smoke check
@@ -79,7 +78,7 @@ jobs:
 
       - name: Run Pytest suite
         working-directory: backend
-        run: pytest -v
+        run: python -m pytest -v
 
   frontend-ci:
     name: Frontend (Next.js Typecheck & Build)
