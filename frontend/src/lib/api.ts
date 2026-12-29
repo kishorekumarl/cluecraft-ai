@@ -1,5 +1,5 @@
 export type Subject = "AMC_MATH" | "ELA" | "SCIENCE" | "SOCIAL_STUDIES";
-export type SessionMode = "PRACTICE" | "ASSESSMENT" | "AMC8_MOCK";
+export type SessionMode = "PRACTICE" | "ASSESSMENT" | "AMC8_MOCK" | "MISSED_REVIEW";
 export type QuestionType = "MULTIPLE_CHOICE" | "NUMERIC_INPUT";
 export type SessionStatus = "IN_PROGRESS" | "COMPLETED";
 export type TutorRole = "USER" | "ASSISTANT";
@@ -88,6 +88,8 @@ export interface QuestionResponse {
   choices: ChoiceOption[] | null;
   passage: PassageSummary | null;
   session_progress: SessionProgress;
+  mode?: SessionMode | null;
+  topic_filter?: string | null;
 }
 
 export interface SubmitAnswerRequest {
@@ -430,4 +432,24 @@ export function getInsightsCsvExportUrl(userId: string): string {
     process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ||
     "http://localhost:8000";
   return `${base}/api/users/${encodeURIComponent(userId)}/insights/export.csv`;
+}
+
+
+export interface WeakestTopicItem {
+  subject: Subject;
+  topic: string;
+  accuracy_pct: number;
+  attempted: number;
+}
+
+export interface ReviewQueueResponse {
+  missed_questions_count: number;
+  missed_by_subject: Record<Subject, number>;
+  weakest_topics: WeakestTopicItem[];
+}
+
+export function getReviewQueue(userId: string): Promise<ReviewQueueResponse> {
+  return apiRequest<ReviewQueueResponse>(
+    `/api/users/${encodeURIComponent(userId)}/review-queue`
+  );
 }

@@ -63,3 +63,20 @@ class StudentInsightsResponse(BaseModel):
     topic_diagnostics: list[TopicDiagnosticItem]
     hint_distribution: list[HintDistributionItem]
     recommendations: list[str]
+
+
+class WeakestTopicItem(BaseModel):
+    """Top weak topic summary for the home page quick-drill chips."""
+
+    subject: Subject
+    topic: str
+    accuracy_pct: float
+    attempted: int
+
+
+class ReviewQueueResponse(BaseModel):
+    """Pending missed questions and weakest topics for a student."""
+
+    missed_questions_count: int
+    missed_by_subject: dict[Subject, int]
+    weakest_topics: list[WeakestTopicItem]

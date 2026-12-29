@@ -32,7 +32,7 @@ class StartSessionRequest(BaseModel):
     """Payload to start a new adaptive test session."""
 
     user_id: uuid.UUID
-    subject: Subject
+    subject: Subject = Subject.AMC_MATH
     mode: SessionMode
     topic_filter: str | None = Field(default=None, max_length=120)
 
@@ -51,6 +51,8 @@ class QuestionResponse(BaseModel):
     choices: list[dict[str, Any]] | None = None
     passage: PassageSummary | None = None
     session_progress: SessionProgress
+    mode: SessionMode | None = None
+    topic_filter: str | None = None
 
 
 class SubmitAnswerRequest(BaseModel):

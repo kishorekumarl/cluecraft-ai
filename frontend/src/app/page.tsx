@@ -18,7 +18,9 @@ import {
 import { AuthPanel } from "@/components/AuthPanel";
 import { useAuth } from "@/context/AuthContext";
 import {
+  getReviewQueue,
   getStudentDashboard,
+  ReviewQueueResponse,
   SessionMode,
   startMockExam,
   startTestSession,
@@ -86,6 +88,9 @@ export default function HomePage() {
   const [dashboard, setDashboard] = useState<StudentDashboardResponse | null>(
     null
   );
+  const [reviewQueue, setReviewQueue] = useState<ReviewQueueResponse | null>(
+    null
+  );
 
   useEffect(() => {
     if (!user) {
@@ -99,6 +104,13 @@ export default function HomePage() {
       })
       .catch(() => {
         if (active) setDashboard(null);
+      });
+    getReviewQueue(user.id)
+      .then((data) => {
+        if (active) setReviewQueue(data);
+      })
+      .catch(() => {
+        if (active) setReviewQueue(null);
       });
     return () => {
       active = false;
@@ -129,6 +141,40 @@ export default function HomePage() {
     } catch (err: unknown) {
       setError(
         err instanceof Error ? err.message : "Failed to start test session."
+      );
+      setStarting(false);
+    }
+  }
+
+  async function handleStartTargetedSession(
+    targetSubject: Subject,
+    targetMode: SessionMode,
+    topicFilter?: string
+  ) {
+    if (!user) return;
+    setStarting(true);
+    setError(null);
+    try {
+      const firstQuestion = await startTestSession({
+        user_id: user.id,
+        subject: targetSubject,
+        mode: targetMode,
+        topic_filter: topicFilter ?? null,
+      });
+
+      if (typeof window !== "undefined") {
+        sessionStorage.setItem(
+          `cluecraft:session:${firstQuestion.session_id}`,
+          JSON.stringify({
+            question: firstQuestion,
+            mode: targetMode,
+          })
+        );
+      }
+      router.push(`/session/${firstQuestion.session_id}`);
+    } catch (err: unknown) {
+      setError(
+        err instanceof Error ? err.message : "Failed to start targeted session."
       );
       setStarting(false);
     }
@@ -182,6 +228,61 @@ export default function HomePage() {
 
       {/* Student Auth & Quick Demo Login */}
       <AuthPanel />
+
+      {/* Recommended Focus: Missed Questions & Weak-Topic Drills */}
+      {user &&
+        reviewQueue &&
+        (reviewQueue.missed_questions_count > 0 ||
+          reviewQueue.weakest_topics.length > 0) && (
+          <section className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-sm font-bold uppercase tracking-wider text-amber-900">
+                  Recommended Focus
+                </h2>
+                <p className="text-xs text-amber-800">
+                  Target your missed questions and lowest-accuracy topics with
+                  the AI Tutor.
+                </p>
+              </div>
+              {reviewQueue.missed_questions_count > 0 && (
+                <button
+                  type="button"
+                  disabled={starting}
+                  onClick={() =>
+                    handleStartTargetedSession("AMC_MATH", "MISSED_REVIEW")
+                  }
+                  className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-rose-700 disabled:opacity-50"
+                >
+                  Retry Missed Questions ({reviewQueue.missed_questions_count}{" "}
+                  due)
+                </button>
+              )}
+            </div>
+
+            {reviewQueue.weakest_topics.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {reviewQueue.weakest_topics.map((wt) => (
+                  <button
+                    key={`${wt.subject}:${wt.topic}`}
+                    type="button"
+                    disabled={starting}
+                    onClick={() =>
+                      handleStartTargetedSession(
+                        wt.subject,
+                        "PRACTICE",
+                        wt.topic
+                      )
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 disabled:opacity-50"
+                  >
+                    Drill: {wt.topic} ({wt.accuracy_pct}%)
+                  </button>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
 
       {/* Official Timed AMC 8 Mock Exam Banner */}
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-600 to-indigo-700 p-5 text-white shadow-sm">

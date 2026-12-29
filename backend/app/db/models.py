@@ -50,6 +50,7 @@ class SessionMode(str, enum.Enum):
     PRACTICE = "PRACTICE"
     ASSESSMENT = "ASSESSMENT"
     AMC8_MOCK = "AMC8_MOCK"
+    MISSED_REVIEW = "MISSED_REVIEW"
 
 
 class SessionStatus(str, enum.Enum):
@@ -229,6 +230,7 @@ class TestSession(Base):
         DateTime(timezone=True), nullable=True
     )
     question_order: Mapped[list[str] | None] = mapped_column(JSONB, nullable=True)
+    topic_filter: Mapped[str | None] = mapped_column(String(120), nullable=True)
 
     user: Mapped["User"] = relationship(back_populates="test_sessions")
     attempts: Mapped[list["QuestionAttempt"]] = relationship(

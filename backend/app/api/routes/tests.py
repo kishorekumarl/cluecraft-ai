@@ -70,6 +70,8 @@ def _build_question_response(
             correct_count=correct_count,
             current_difficulty=session.current_difficulty,
         ),
+        mode=session.mode,
+        topic_filter=session.topic_filter,
     )
 
 
@@ -108,6 +110,7 @@ async def start_test_session(
         mode=payload.mode,
         current_difficulty=initial_difficulty,
         status=SessionStatus.IN_PROGRESS,
+        topic_filter=payload.topic_filter,
     )
     db.add(session)
     await db.flush()

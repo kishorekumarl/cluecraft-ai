@@ -135,6 +135,7 @@ export default function InsightsPage() {
         user_id: user.id,
         subject,
         mode: "PRACTICE",
+        topic_filter: topic,
       });
       router.push(`/session/${res.session_id}`);
     } catch (err) {

@@ -215,6 +215,16 @@ export default function SessionWorkspacePage() {
               Score: {question.session_progress.correct_count}/
               {question.session_progress.answered_count}
             </div>
+            {question.topic_filter && (
+              <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+                Topic Drill: {question.topic_filter}
+              </span>
+            )}
+            {question.mode === "MISSED_REVIEW" && (
+              <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700">
+                Missed-Question Retry
+              </span>
+            )}
           </div>
         </div>
       </header>

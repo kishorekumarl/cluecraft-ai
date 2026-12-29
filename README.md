@@ -39,6 +39,8 @@ Building an AI-powered assessment and tutoring platform for middle schoolers pre
 - Adaptive Multi-Subject Assessment (AMC_MATH, ELA, SCIENCE, SOCIAL_STUDIES): Dynamically adjusts question difficulty (1–5) based on accuracy and hint usage across competition math and passage-based subjects.
 - Grade-Calibrated Socratic AI Tutor (LangGraph + SymPy): Delivers progressive 3-tier clues (Conceptual Nudge → Guided First Step → Parallel Worked Example) tailored to Grades 6–8 without revealing answers, using SymPy to deterministically verify intermediate math steps.
 - Timed AMC 8 Mock Exam Mode: Simulates the official 25-question, 40-minute AMC 8 exam with live countdown sync, question flagging, auto-save, +1 / 0 scoring, and post-exam AI review.
+- Parent & Teacher Insights Dashboard & CSV Export (`/insights`): Aggregates overall accuracy, independent (0-clue) solve rate, average pace, subject mastery cards, topic-level diagnostics, AI clue usage breakdown, tailored study recommendations, and one-click spreadsheet-ready CSV export (`/api/users/{user_id}/insights/export.csv`).
+- Targeted Weak-Topic Practice & Missed-Question Drill Mode: Lets students launch topic-focused drills (`topic_filter`) or retry unmastered missed questions (`MISSED_REVIEW` mode) from the home page **Recommended Focus** card or Insights table—with full 3-tier AI Tutor support.
 - Student Auth & Progress Dashboard: Supports JWT registration/login alongside instant Grade 6–8 demo profiles and multi-subject accuracy and peak difficulty tracking.
 - SymPy-Verified Question Pipeline: Includes CLI and API tools (generate_questions.py and import_questions.py) to generate, symbolically validate, and bulk-import JSON question packs.
 
@@ -132,10 +134,10 @@ sequenceDiagram
 ### End-to-End Request Workflow
 
 1. **Session Launch (`POST /api/tests/sessions`)**:
-   - The student selects their Grade (6–8), Subject (`AMC_MATH` or `ELA`), and Mode (`PRACTICE` or `ASSESSMENT`) on the landing page.
-   - `TestEngine` creates a `TestSession` and calls `pull_next_question()` (starting at difficulty `2` for Grade 6, `3` for Grades 7–8), returning a `QuestionResponse` **without** `correct_answer` or `solution_steps`.
+   - The student selects their Grade (6–8), Subject (`AMC_MATH`, `ELA`, `SCIENCE`, `SOCIAL_STUDIES`), and Mode (`PRACTICE`, `ASSESSMENT`, or `MISSED_REVIEW`), optionally with a `topic_filter` for targeted weak-topic drills.
+   - `TestEngine` creates a `TestSession` and calls `pull_next_question()` (starting at difficulty `2` for Grade 6, `3` for Grades 7–8, or pulling unmastered missed questions in `MISSED_REVIEW` mode), returning a `QuestionResponse` **without** `correct_answer` or `solution_steps`.
 2. **Socratic AI Clue Drawer (`POST /api/tutor/chat`)**:
-   - Available only in `PRACTICE` mode (`ASSESSMENT` returns HTTP `403`).
+   - Available in `PRACTICE` and `MISSED_REVIEW` modes (`ASSESSMENT` and in-progress `AMC8_MOCK` return HTTP `403`).
    - `load_context_and_hint_tier` counts prior `ASSISTANT` messages in `TutorMessage` to set `hint_level` (`1: Nudge` -> `2: First Step` -> `3: Worked Example`, capped at `3`).
    - `build_grade_prompt` tailors tone for Grade 6, 7, or 8 and enforces a hard guardrail against revealing `correct_answer`.
    - For `AMC_MATH`, `tutor_agent_node` can invoke `verify_student_math_step` (SymPy) to deterministically validate intermediate algebraic steps.

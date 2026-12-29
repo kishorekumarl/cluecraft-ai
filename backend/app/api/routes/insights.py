@@ -101,3 +101,44 @@ async def export_student_insights_csv(
         media_type="text/csv",
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
+
+
+@router.get("/api/users/{user_id}/review-queue")
+async def get_review_queue(
+    user_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+):
+    """Return unmastered missed question counts and top 3 weakest topics."""
+    from sqlalchemy import select
+    from app.db.models import Question, Subject
+    from app.schemas.insights_schemas import ReviewQueueResponse, WeakestTopicItem
+    from app.services.question_puller import get_unmastered_missed_question_ids
+
+    insights = await build_student_insights(db, user_id)
+    missed_ids = await get_unmastered_missed_question_ids(db, user_id)
+
+    missed_by_subject: dict[Subject, int] = {subj: 0 for subj in Subject}
+    if missed_ids:
+        subj_rows = (
+            await db.scalars(
+                select(Question.subject).where(Question.id.in_(missed_ids))
+            )
+        ).all()
+        for subj in subj_rows:
+            missed_by_subject[subj] += 1
+
+    weakest_topics = [
+        WeakestTopicItem(
+            subject=t.subject,
+            topic=t.topic,
+            accuracy_pct=t.accuracy_pct,
+            attempted=t.attempted,
+        )
+        for t in insights.topic_diagnostics[:3]
+    ]
+
+    return ReviewQueueResponse(
+        missed_questions_count=len(missed_ids),
+        missed_by_subject=missed_by_subject,
+        weakest_topics=weakest_topics,
+    )
