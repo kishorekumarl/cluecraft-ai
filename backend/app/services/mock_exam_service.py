@@ -28,6 +28,7 @@ from app.schemas.mock_exam_schemas import (
     MockExamStateResponse,
     MockExamTopicBreakdown,
 )
+from app.services.gamification_service import award_attempt_progress
 from app.services.grader import get_grader
 
 MOCK_EXAM_TIME_LIMIT_SECONDS = 2400  # 40 minutes
@@ -344,6 +345,15 @@ async def submit_mock_exam(
         for topic, stats in sorted(topic_stats.items())
     ]
 
+    user = await db.scalar(select(User).where(User.id == session.user_id))
+    gamification = None
+    if user is not None:
+        mock_xp = total_score * 15 + (answered_count - total_score) * 5
+        gamification = await award_attempt_progress(
+            db, user, None, session, extra_xp=mock_xp
+        )
+        await db.commit()
+
     return MockExamResultResponse(
         session_id=session.id,
         total_score=total_score,
@@ -353,4 +363,5 @@ async def submit_mock_exam(
         time_taken_seconds=time_taken_seconds,
         topic_breakdown=topic_breakdown,
         review_items=review_items,
+        gamification=gamification,
     )

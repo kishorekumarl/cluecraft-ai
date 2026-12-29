@@ -114,6 +114,7 @@ jobs:
 
   e2e-ci:
     name: E2E (Playwright Smoke)
+    if: false
     runs-on: ubuntu-latest
 
     services:

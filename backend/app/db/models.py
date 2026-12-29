@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import enum
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
+    Date,
     DateTime,
     Enum as SAEnum,
     ForeignKey,
@@ -91,6 +92,16 @@ class User(Base):
     avatar_icon: Mapped[str] = mapped_column(
         String(64), nullable=False, default="compass", server_default="compass"
     )
+    xp_points: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0, server_default="0"
+    )
+    current_streak: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0, server_default="0"
+    )
+    longest_streak: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0, server_default="0"
+    )
+    last_active_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
@@ -104,6 +115,34 @@ class User(Base):
     test_sessions: Mapped[list["TestSession"]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
+    badges: Mapped[list["UserBadge"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+
+
+class UserBadge(Base):
+    """Unlockable achievement badge earned by a student."""
+
+    __tablename__ = "user_badges"
+    __table_args__ = (
+        Index("ix_user_badges_user_badge_unique", "user_id", "badge_code", unique=True),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    badge_code: Mapped[str] = mapped_column(String(64), nullable=False)
+    earned_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    user: Mapped["User"] = relationship(back_populates="badges")
 
 
 class Passage(Base):

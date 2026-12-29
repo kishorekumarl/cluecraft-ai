@@ -9,6 +9,7 @@ from typing import Any
 from pydantic import BaseModel, Field
 
 from app.db.models import QuestionType, Subject
+from app.schemas.gamification_schemas import GamificationUpdate
 
 
 class MockExamStartRequest(BaseModel):
@@ -88,6 +89,7 @@ class MockExamResultResponse(BaseModel):
     session_id: uuid.UUID
     total_score: int = Field(..., ge=0)
     max_score: int = Field(..., ge=1)
+    gamification: GamificationUpdate | None = None
     answered_count: int = Field(..., ge=0)
     blank_count: int = Field(..., ge=0)
     time_taken_seconds: int = Field(..., ge=0)

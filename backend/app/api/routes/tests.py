@@ -30,6 +30,10 @@ from app.schemas.test_schemas import (
     SubmitAnswerResponse,
     TopicAccuracy,
 )
+from app.services.gamification_service import (
+    award_attempt_progress,
+    compute_attempt_xp,
+)
 from app.services.grader import get_grader
 from app.services.question_puller import compute_target_difficulty, pull_next_question
 
@@ -218,6 +222,7 @@ async def submit_answer(
                 correct_count=correct_count,
             )
 
+    gamification = await award_attempt_progress(db, user, attempt, session)
     await db.commit()
 
     explanation = question.solution_steps[0] if question.solution_steps else ""
@@ -227,6 +232,7 @@ async def submit_answer(
         explanation=explanation,
         updated_difficulty=session.current_difficulty,
         next_question=next_question_response,
+        gamification=gamification,
     )
 
 

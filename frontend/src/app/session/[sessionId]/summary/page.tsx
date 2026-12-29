@@ -87,7 +87,18 @@ export default function SessionSummaryPage() {
         </div>
 
         {/* Key Metrics */}
-        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:grid-cols-4">
+          <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-4">
+            <div className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              XP Earned
+            </div>
+            <div className="mt-1 text-3xl font-bold text-indigo-700">
+              +{summary.total_correct * 15 + (summary.total_answered - summary.total_correct) * 5 + (summary.status === "COMPLETED" ? 25 : 0)} XP
+            </div>
+            <div className="mt-1 text-xs text-indigo-600/80">
+              Session effort &amp; mastery
+            </div>
+          </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
             <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Overall Accuracy

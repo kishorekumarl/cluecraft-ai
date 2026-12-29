@@ -9,23 +9,27 @@ import {
   Calculator,
   Clock,
   Compass,
+  Flame,
   FlaskConical,
   Globe,
   Lock,
   Search,
   Sparkles,
+  Trophy,
 } from "lucide-react";
 import { AuthPanel } from "@/components/AuthPanel";
 import { useAuth } from "@/context/AuthContext";
 import {
   getReviewQueue,
   getStudentDashboard,
+  getUserGamification,
   ReviewQueueResponse,
   SessionMode,
   startMockExam,
   startTestSession,
   StudentDashboardResponse,
   Subject,
+  UserGamificationResponse,
 } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -91,6 +95,8 @@ export default function HomePage() {
   const [reviewQueue, setReviewQueue] = useState<ReviewQueueResponse | null>(
     null
   );
+  const [gamification, setGamification] =
+    useState<UserGamificationResponse | null>(null);
 
   useEffect(() => {
     if (!user) {
@@ -111,6 +117,13 @@ export default function HomePage() {
       })
       .catch(() => {
         if (active) setReviewQueue(null);
+      });
+    getUserGamification(user.id)
+      .then((data) => {
+        if (active) setGamification(data);
+      })
+      .catch(() => {
+        if (active) setGamification(null);
       });
     return () => {
       active = false;
@@ -228,6 +241,73 @@ export default function HomePage() {
 
       {/* Student Auth & Quick Demo Login */}
       <AuthPanel />
+
+      {/* Study Streak, XP & Achievement Badges Strip */}
+      {user && gamification && (
+        <section className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="flex items-center gap-2 rounded-xl bg-indigo-50 px-3.5 py-2">
+                <Trophy className="h-5 w-5 text-indigo-600" />
+                <div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+                    Level {gamification.level}
+                  </div>
+                  <div className="text-sm font-bold text-slate-900">
+                    {gamification.total_xp} XP
+                  </div>
+                </div>
+              </div>
+
+              <div className="w-44">
+                <div className="flex justify-between text-[11px] font-medium text-slate-500">
+                  <span>Next Level</span>
+                  <span>
+                    {gamification.xp_into_level}/{gamification.xp_for_next_level}{" "}
+                    XP
+                  </span>
+                </div>
+                <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div
+                    className="h-full rounded-full bg-indigo-600 transition-all"
+                    style={{
+                      width: `${Math.min(
+                        100,
+                        (gamification.xp_into_level /
+                          gamification.xp_for_next_level) *
+                          100
+                      )}%`,
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1.5 text-xs font-bold text-orange-700">
+                <Flame className="h-4 w-4 text-orange-500" />
+                {gamification.current_streak} Day Streak
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {gamification.badges.map((b) => (
+                <div
+                  key={b.badge_code}
+                  title={`${b.title}: ${b.description}`}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition",
+                    b.earned
+                      ? "border-amber-300 bg-amber-50 text-amber-800"
+                      : "border-slate-200 bg-slate-50 text-slate-400 opacity-60"
+                  )}
+                >
+                  <Trophy className="h-3 w-3" />
+                  {b.title}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Recommended Focus: Missed Questions & Weak-Topic Drills */}
       {user &&

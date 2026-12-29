@@ -142,3 +142,14 @@ async def get_review_queue(
         missed_by_subject=missed_by_subject,
         weakest_topics=weakest_topics,
     )
+
+
+@router.get("/api/users/{user_id}/gamification")
+async def get_student_gamification(
+    user_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+):
+    """Return XP, level, study streak, and earned/locked achievement badges."""
+    from app.services.gamification_service import get_user_gamification
+
+    return await get_user_gamification(db, user_id)

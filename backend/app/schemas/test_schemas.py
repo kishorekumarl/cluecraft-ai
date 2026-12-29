@@ -8,6 +8,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.db.models import QuestionType, SessionMode, SessionStatus, Subject
+from app.schemas.gamification_schemas import GamificationUpdate
 
 
 class PassageSummary(BaseModel):
@@ -73,6 +74,7 @@ class SubmitAnswerResponse(BaseModel):
     explanation: str
     updated_difficulty: int = Field(..., ge=1, le=5)
     next_question: QuestionResponse | None = None
+    gamification: GamificationUpdate | None = None
 
 
 class TopicAccuracy(BaseModel):
@@ -97,3 +99,4 @@ class SessionSummaryResponse(BaseModel):
     accuracy_by_topic: list[TopicAccuracy]
     average_difficulty: float = Field(..., ge=0.0, le=5.0)
     total_hints_used: int = Field(..., ge=0)
+    xp_earned: int = Field(default=0, ge=0)

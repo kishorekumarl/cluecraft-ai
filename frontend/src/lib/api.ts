@@ -453,3 +453,39 @@ export function getReviewQueue(userId: string): Promise<ReviewQueueResponse> {
     `/api/users/${encodeURIComponent(userId)}/review-queue`
   );
 }
+
+
+export interface BadgeInfo {
+  badge_code: string;
+  title: string;
+  description: string;
+  earned: boolean;
+  earned_at: string | null;
+}
+
+export interface GamificationUpdate {
+  xp_earned: number;
+  total_xp: number;
+  current_streak: number;
+  newly_unlocked_badges: BadgeInfo[];
+}
+
+export interface UserGamificationResponse {
+  user_id: string;
+  total_xp: number;
+  level: number;
+  xp_into_level: number;
+  xp_for_next_level: number;
+  current_streak: number;
+  longest_streak: number;
+  last_active_date: string | null;
+  badges: BadgeInfo[];
+}
+
+export function getUserGamification(
+  userId: string
+): Promise<UserGamificationResponse> {
+  return apiRequest<UserGamificationResponse>(
+    `/api/users/${encodeURIComponent(userId)}/gamification`
+  );
+}
