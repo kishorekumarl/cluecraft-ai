@@ -295,3 +295,12 @@ async def test_insights_nonexistent_user_returns_404(client: AsyncClient) -> Non
 
     resp_csv = await client.get(f"/api/users/{missing_id}/insights/export.csv")
     assert resp_csv.status_code == 404
+
+
+async def test_insights_openapi_paths_registered(client: AsyncClient) -> None:
+    """OpenAPI schema exposes exact /api/users/{user_id}/insights paths."""
+    resp = await client.get("/openapi.json")
+    assert resp.status_code == 200
+    paths = resp.json()["paths"]
+    assert "/api/users/{user_id}/insights" in paths
+    assert "/api/users/{user_id}/insights/export.csv" in paths

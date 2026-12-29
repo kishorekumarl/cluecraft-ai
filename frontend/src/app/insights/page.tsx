@@ -19,6 +19,7 @@ import { useAuth } from "@/context/AuthContext";
 import {
   getInsightsCsvExportUrl,
   getStudentInsights,
+  listDemoUsers,
   startTestSession,
   StudentInsightsResponse,
   Subject,
@@ -97,11 +98,25 @@ export default function InsightsPage() {
       .then((data) => {
         if (!cancelled) setInsights(data);
       })
-      .catch((err) => {
+      .catch(async (err) => {
+        if (cancelled) return;
+        const msg = err instanceof Error ? err.message : "";
+        if (msg.toLowerCase().includes("not found") || msg.includes("404")) {
+          try {
+            const demos = await listDemoUsers();
+            if (demos.length > 0) {
+              const fallbackData = await getStudentInsights(demos[0].id);
+              if (!cancelled) {
+                setInsights(fallbackData);
+                return;
+              }
+            }
+          } catch {
+            // Fall through to error display
+          }
+        }
         if (!cancelled) {
-          setError(
-            err instanceof Error ? err.message : "Failed to load insights."
-          );
+          setError(msg || "Failed to load insights.");
         }
       })
       .finally(() => {
