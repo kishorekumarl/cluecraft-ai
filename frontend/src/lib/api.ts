@@ -423,15 +423,13 @@ export function getStudentInsights(
   userId: string
 ): Promise<StudentInsightsResponse> {
   return apiRequest<StudentInsightsResponse>(
-    `/api/users/${encodeURIComponent(userId)}/insights`
+    `/users/${encodeURIComponent(userId)}/insights`
   );
 }
 
 export function getInsightsCsvExportUrl(userId: string): string {
-  const base =
-    process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ||
-    "http://localhost:8000";
-  return `${base}/api/users/${encodeURIComponent(userId)}/insights/export.csv`;
+  const base = API_BASE_URL.replace(/\/$/, "");
+  return `${base}/users/${encodeURIComponent(userId)}/insights/export.csv`;
 }
 
 
@@ -450,7 +448,7 @@ export interface ReviewQueueResponse {
 
 export function getReviewQueue(userId: string): Promise<ReviewQueueResponse> {
   return apiRequest<ReviewQueueResponse>(
-    `/api/users/${encodeURIComponent(userId)}/review-queue`
+    `/users/${encodeURIComponent(userId)}/review-queue`
   );
 }
 
@@ -486,6 +484,6 @@ export function getUserGamification(
   userId: string
 ): Promise<UserGamificationResponse> {
   return apiRequest<UserGamificationResponse>(
-    `/api/users/${encodeURIComponent(userId)}/gamification`
+    `/users/${encodeURIComponent(userId)}/gamification`
   );
 }
